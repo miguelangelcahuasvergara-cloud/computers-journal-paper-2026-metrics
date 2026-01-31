@@ -1,0 +1,5 @@
+requests 697
+| summarize 698
+    failed = countif ( resultCode != " 200 " ) , 699
+    total = count () 700
+| extend error_rate = todouble ( failed ) / total * 100
